@@ -1,6 +1,7 @@
+import json
+
 from openseo.audit import AuditResult, Issue
 from openseo.report import write_html, write_json
-import json
 
 
 def sample():

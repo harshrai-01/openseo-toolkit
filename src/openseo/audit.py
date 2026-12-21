@@ -1,10 +1,11 @@
 """Core, bounded technical SEO crawler."""
 from __future__ import annotations
 
+import re
 from collections import deque
 from dataclasses import asdict, dataclass
-from urllib.parse import urljoin, urlparse, urldefrag
-import re
+from urllib.parse import urldefrag, urljoin, urlparse
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -124,7 +125,7 @@ def audit_site(start_url: str, max_pages: int = 25, timeout: int = 12) -> AuditR
 
         soup = BeautifulSoup(response.text, "html.parser")
         title = soup.title.get_text(" ", strip=True) if soup.title else ""
-        desc_tag = soup.find("meta", attrs={"name": re.compile("^description$", re.I)})
+        desc_tag = soup.find("meta", attrs={"name": re.compile("^description$", re.IGNORECASE)})
         description = (desc_tag.get("content") or "").strip() if desc_tag else ""
         h1s = soup.find_all("h1")
         canonical_tag = soup.find("link", rel=lambda v: v and "canonical" in v)

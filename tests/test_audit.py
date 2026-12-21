@@ -1,5 +1,6 @@
-from openseo.audit import _normalise_url, _same_host, audit_site
 import pytest
+
+from openseo.audit import _normalise_url, _same_host, audit_site
 
 
 def test_normalise_removes_fragment():

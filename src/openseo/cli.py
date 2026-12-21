@@ -1,5 +1,6 @@
 """Command-line interface."""
 import argparse
+
 from .audit import audit_site
 from .report import write_html, write_json
 

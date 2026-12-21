@@ -12,10 +12,7 @@ def write_html(result, path):
     rows = []
     for issue in result.issues:
         rows.append(
-            "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>".format(
-                html.escape(issue.severity), html.escape(issue.code),
-                html.escape(issue.url), html.escape(issue.message)
-            )
+            f"<tr><td>{html.escape(issue.severity)}</td><td>{html.escape(issue.code)}</td><td>{html.escape(issue.url)}</td><td>{html.escape(issue.message)}</td></tr>"
         )
     doc = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
